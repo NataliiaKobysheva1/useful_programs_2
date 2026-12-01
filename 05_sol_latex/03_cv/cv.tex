@@ -1,0 +1,310 @@
+% a mashup of hipstercv, friggeri and twenty cv
+% https://www.latextemplates.com/template/twenty-seconds-resumecv
+% https://www.latextemplates.com/template/friggeri-resume-cv
+
+\documentclass[lighthipster]{simplehipstercv}
+% available options are: darkhipster, lighthipster, pastel, allblack, grey, verylight, withoutsidebar
+% withoutsidebar
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage[default]{raleway}
+\usepackage[margin=1cm, a4paper]{geometry}
+\definecolor{cvgreen}{HTML}{803535}
+\definecolor{cvpurple}{HTML}{646464}
+\definecolor{headercolour}{HTML}{292929}
+\definecolor{headerblue}{HTML}{646464}
+\definecolor{cvred}{HTML}{803535}
+
+
+%------------------------------------------------------------------ Variablen
+
+\newlength{\rightcolwidth}
+\newlength{\leftcolwidth}
+\setlength{\leftcolwidth}{0.23\textwidth}
+\setlength{\rightcolwidth}{0.75\textwidth}
+
+%------------------------------------------------------------------
+\title{Curriculum Vitae}
+\author{Geralt z Rivii}
+\date{November 26}
+
+\pagestyle{empty}
+\begin{document}
+
+
+\thispagestyle{empty}
+%-------------------------------------------------------------
+
+\section*{Start}
+
+\simpleheader{headercolour}{Geralt}{z Rivii}
+{Specjalista ds. eliminacji zagrożeń}{white}
+
+
+
+%------------------------------------------------
+
+% this has to be here so the paracols starts..
+\subsection*{}
+\vspace{4em}
+
+\setlength{\columnsep}{1.5cm}
+\columnratio{0.23}[0.75]
+\begin{paracol}{2}
+\hbadness5000
+%\backgroundcolor{c[1]}[rgb]{1,1,0.8} % cream yellow for column-1 %\backgroundcolor{g}[rgb]{0.8,1,1} % \backgroundcolor{l}[rgb]{0,0,0.7} % dark blue for left margin
+
+\paracolbackgroundoptions
+
+% 0.9,0.9,0.9 -- 0.8,0.8,0.8
+
+
+\footnotesize
+{\setasidefontcolour
+\flushright
+\begin{center}
+    \roundpic{geralt.jpg}
+\end{center}
+
+\bg{cvgreen}{white}{O mnie}\\[0.5em]
+
+{\footnotesize
+Doświadczony wiedźmin ze Szkoły Wilka.
+Specjalizuję się w identyfikacji i eliminacji
+zagrożeń, zdejmowaniu klątw oraz ochronie
+ludności cywilnej. Potrafię podejmować
+decyzje w sytuacjach kryzysowych.}
+
+\bigskip
+
+\bg{cvgreen}{white}{Dane osobowe}\\[0.5em]
+
+Geralt z Rivii
+
+Pseudonim: Biały Wilk
+
+Szkoła Wilka
+
+Kaer Morhen
+
+\bigskip
+
+\bg{cvgreen}{white}{Specjalizacje}\\[0.5em]
+
+Walka mieczem ~•~ Alchemia
+
+Tropienie ~•~ Bestiariusz
+
+Znaki wiedźmińskie
+
+\bigskip
+
+\bg{cvgreen}{white}{Zainteresowania}\\[0.5em]
+
+Gwint, jeździectwo, podróże,
+poznawanie nowych kultur.
+
+\bigskip
+
+\bg{cvgreen}{white}{Wyposażenie}\\[0.5em]
+
+Miecz stalowy
+
+Miecz srebrny
+
+Medalion Szkoły Wilka
+
+Eliksiry i oleje
+
+\bigskip
+
+\bg{cvgreen}{white}{Dyspozycyjność}\\[0.5em]
+
+Gotowość do podróży
+
+Praca w terenie
+
+Zlecenia indywidualne
+
+\vspace{2em}
+
+\infobubble{\faMapMarker}{cvgreen}{white}{Kaer Morhen}
+\infobubble{\faAt}{cvgreen}{white}{geralt@example.com}
+
+\phantom{turn the page}
+
+\phantom{turn the page}
+}
+%-----------------------------------------------------------
+\switchcolumn
+
+\small
+\section*{Doświadczenie zawodowe}
+
+\begin{tabular}{r| p{0.5\textwidth} c}
+
+    \cvevent
+    {Obecnie}
+    {Niezależny wiedźmin}
+    {Specjalista}
+    {Królestwa Północy \color{cvred}}
+    {Realizacja kontraktów wiedźmińskich,
+    identyfikacja zagrożeń, ochrona ludności
+    oraz negocjowanie warunków zleceń.}
+    {wolf.jpg} \\
+
+    \cvevent
+    {Okresowo}
+    {Współpraca z dworami królewskimi}
+    {Konsultant}
+    {Temeria \color{cvred}}
+    {Rozwiązywanie sytuacji kryzysowych,
+    zdejmowanie klątw oraz doradztwo
+    w zakresie zagrożeń nadnaturalnych.}
+    {wolf.jpg}
+
+\end{tabular}
+
+\vspace{2em}
+
+\begin{minipage}[t]{0.35\textwidth}
+
+\section*{Wykształcenie}
+
+\begin{tabular}{r p{0.6\textwidth} c}
+
+    \cvdegree
+    {}
+    {Szkoła Wilka}
+    {Szkolenie wiedźmińskie}
+    {Kaer Morhen \color{headerblue}}
+    {}
+    {wolf.jpg} \\
+
+    \cvdegree
+    {}
+    {Próba Traw}
+    {Mutacje wiedźmińskie}
+    {Kaer Morhen \color{headerblue}}
+    {}
+    {wolf.jpg}
+
+\end{tabular}
+
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\textwidth}
+
+\section*{Umiejętności}
+
+\begin{tabular}{r @{\hspace{0.5em}}l}
+
+    \bg{skilllabelcolour}{iconcolour}{Walka}
+    & \barrule{0.55}{0.5em}{cvgreen} \\
+
+    \bg{skilllabelcolour}{iconcolour}{Tropienie}
+    & \barrule{0.5}{0.5em}{cvgreen} \\
+
+    \bg{skilllabelcolour}{iconcolour}{Alchemia}
+    & \barrule{0.45}{0.5em}{cvgreen} \\
+
+    \bg{skilllabelcolour}{iconcolour}{Znaki}
+    & \barrule{0.4}{0.5em}{cvgreen} \\
+
+    \bg{skilllabelcolour}{iconcolour}{Negocjacje}
+    & \barrule{0.35}{0.5em}{cvpurple} \\
+
+\end{tabular}
+
+\end{minipage}
+
+\section*{Wybrane osiągnięcia}
+
+\begin{tabular}{r| p{0.5\textwidth} c}
+
+    \cvevent
+    {}
+    {Zdjęcie klątwy ze strzygi}
+    {Kontrakt królewski}
+    {Wyzima \color{cvred}}
+    {Uratowanie królewskiej córki
+    poprzez skuteczne zdjęcie klątwy.}
+    {wolf.jpg} \\
+
+    \cvevent
+    {}
+    {Obrona Kaer Morhen}
+    {Działania zespołowe}
+    {Kaer Morhen \color{cvred}}
+    {Udział w obronie twierdzy przed
+    Dzikim Gonem.}
+    {wolf.jpg}
+
+\end{tabular}
+
+\vspace{2em}
+
+\begin{minipage}[t]{0.35\textwidth}
+
+\section*{Kompetencje}
+
+\begin{itemize}
+    \item Analiza ryzyka
+    \item Odporność na stres
+    \item Samodzielność
+    \item Praca zespołowa
+    \item Podejmowanie decyzji
+\end{itemize}
+
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\textwidth}
+
+\section*{Referencje}
+
+\textbf{Vesemir}\\
+Mentor, Szkoła Wilka
+
+\medskip
+
+\textbf{Yennefer z Vengerbergu}\\
+Czarodziejka
+
+\medskip
+
+\textbf{Jaskier}\\
+Bard, wieloletni towarzysz podróży
+
+\end{minipage}
+
+
+
+
+
+
+\vfill{} % Whitespace before final footer
+
+%----------------------------------------------------------------------------------------
+%	FINAL FOOTER
+%----------------------------------------------------------------------------------------
+\setlength{\parindent}{0pt}
+
+\begin{minipage}[t]{\rightcolwidth}
+\begin{center}
+
+\fontfamily{\sfdefault}\selectfont
+\color{black!70}
+
+{\small
+Geralt z Rivii
+\icon{\faMapMarker}{cvgreen}{} Kaer Morhen
+\newline
+\icon{\faAt}{cvgreen}{}
+\protect\url{geralt@example.com}
+}
+
+\end{center}
+\end{minipage}
+
+\end{paracol}
+
+\end{document}
