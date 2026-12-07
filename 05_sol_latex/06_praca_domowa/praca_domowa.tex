@@ -1,0 +1,1034 @@
+\documentclass[a4paper,11pt]{article}
+
+% Pakiety
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{needspace}
+
+% Ustawienia strony
+\geometry{margin=2.5cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\AtBeginDocument{
+    \setlength{\abovedisplayskip}{8pt}
+    \setlength{\belowdisplayskip}{8pt}
+    \setlength{\abovedisplayshortskip}{5pt}
+    \setlength{\belowdisplayshortskip}{5pt}
+}
+
+% Dane dokumentu
+\title{
+    Analiza matematyczna\\
+    \large Lista zadań nr 5
+}
+\author{Nataliia Kobysheva}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+% Zadanie 1
+\section*{Zadanie 1}
+
+\textbf{Treść zadania}
+
+Podaj definicje Heinego i Cauchy'ego rozbieżności
+funkcji $f$ do nieskończoności, gdy $x\to x_0^-$.
+
+\textbf{Rozwiązanie}
+
+Rozważamy granicę:
+
+\[
+    \lim_{x\to x_0^-} f(x)=+\infty.
+\]
+
+\subsection*{Definicja Heinego}
+
+Funkcja $f$ jest rozbieżna do $+\infty$ przy
+$x\to x_0^-$, jeżeli dla każdego ciągu $(x_n)$
+o wyrazach należących do dziedziny funkcji,
+spełniającego warunki:
+
+\[
+    x_n<x_0
+    \quad \text{oraz} \quad
+    \lim_{n\to\infty}x_n=x_0,
+\]
+
+zachodzi:
+
+\[
+    \lim_{n\to\infty}f(x_n)=+\infty.
+\]
+
+\subsection*{Definicja Cauchy'ego}
+
+Funkcja $f$ jest rozbieżna do $+\infty$ przy
+$x\to x_0^-$, jeżeli:
+
+\[
+    \forall M>0\quad
+    \exists \delta>0\quad
+    \forall x\in D_f
+\]
+
+\[
+    x_0-\delta<x<x_0
+    \implies f(x)>M.
+\]
+
+% Zadanie 2
+\Needspace{6\baselineskip}
+\section*{Zadanie 2}
+
+\textbf{Treść zadania}
+
+Niech $f$ będzie funkcją określoną w pewnym
+sąsiedztwie punktu $x_0=0$.
+
+Wykaż, że jeżeli $f$ jest parzysta, to
+
+\[
+    \lim_{x\to 0^+}f(x)=g
+    \iff
+    \lim_{x\to 0^-}f(x)=g.
+\]
+
+\textbf{Wykorzystane własności}
+
+Z definicji funkcji parzystej:
+
+\[
+    f(-x)=f(x).
+\]
+
+\textbf{Rozwiązanie}
+
+\begin{proof}
+
+Załóżmy, że
+
+\[
+    \lim_{x\to 0^+}f(x)=g.
+\]
+
+Podstawmy:
+
+\[
+    t=-x.
+\]
+
+Jeżeli $x\to 0^-$, to $t\to 0^+$.
+
+Korzystając z parzystości funkcji, otrzymujemy:
+
+\[
+    \begin{aligned}
+        \lim_{x\to 0^-}f(x)
+        &=\lim_{t\to 0^+}f(-t)\\
+        &=\lim_{t\to 0^+}f(t)\\
+        &=g.
+    \end{aligned}
+\]
+
+Analogicznie, jeżeli
+
+\[
+    \lim_{x\to 0^-}f(x)=g,
+\]
+
+to
+
+\[
+    \begin{aligned}
+        \lim_{x\to 0^+}f(x)
+        &=\lim_{t\to 0^-}f(-t)\\
+        &=\lim_{t\to 0^-}f(t)\\
+        &=g.
+    \end{aligned}
+\]
+
+Zatem
+
+\[
+    \boxed{
+        \lim_{x\to 0^+}f(x)=g
+        \iff
+        \lim_{x\to 0^-}f(x)=g
+    }
+\]
+
+\end{proof}
+
+% Zadanie 3
+\Needspace{6\baselineskip}
+\section*{Zadanie 3}
+
+\textbf{Treść zadania}
+
+Wykaż z definicji Heinego, że
+
+\begin{enumerate}[label=\alph*)]
+    \item $\displaystyle
+    \lim_{x\to 1}(x^2+x^3)=2$,
+
+    \item $\displaystyle
+    \lim_{x\to -1}\frac{x^3+1}{x^4-1}
+    =-\frac{3}{4}$.
+\end{enumerate}
+
+\textbf{Wykorzystana definicja}
+
+Z definicji Heinego:
+
+\[
+    \lim_{x\to x_0}f(x)=g
+\]
+
+wtedy i tylko wtedy, gdy dla każdego ciągu
+$(x_n)$ o wyrazach należących do dziedziny
+funkcji, spełniającego warunki
+
+\[
+    x_n\neq x_0,
+    \qquad
+    \lim_{n\to\infty}x_n=x_0,
+\]
+
+zachodzi
+
+\[
+    \lim_{n\to\infty}f(x_n)=g.
+\]
+
+\textbf{Rozwiązanie}
+
+\subsection*{a)}
+
+Niech $(x_n)$ będzie dowolnym ciągiem takim, że
+
+\[
+    x_n\neq 1,
+    \qquad
+    \lim_{n\to\infty}x_n=1.
+\]
+
+Korzystając z twierdzeń o granicach ciągów,
+otrzymujemy:
+
+\[
+    \begin{aligned}
+        \lim_{n\to\infty}(x_n^2+x_n^3)
+        &=
+        \left(\lim_{n\to\infty}x_n\right)^2
+        +
+        \left(\lim_{n\to\infty}x_n\right)^3\\
+        &=1^2+1^3\\
+        &=2.
+    \end{aligned}
+\]
+
+Zatem z definicji Heinego:
+
+\[
+    \boxed{\lim_{x\to 1}(x^2+x^3)=2}.
+\]
+
+\subsection*{b)}
+
+Niech $(x_n)$ będzie dowolnym ciągiem takim, że
+
+\[
+    x_n\notin\{-1,1\},
+    \qquad
+    \lim_{n\to\infty}x_n=-1.
+\]
+
+Rozkładamy licznik i mianownik na czynniki:
+
+\[
+    x_n^3+1=(x_n+1)(x_n^2-x_n+1),
+\]
+
+\[
+    x_n^4-1
+    =(x_n-1)(x_n+1)(x_n^2+1).
+\]
+
+Ponieważ $x_n\neq -1$, możemy skrócić
+czynnik $(x_n+1)$.
+
+\[
+    \begin{aligned}
+        \lim_{n\to\infty}
+        \frac{x_n^3+1}{x_n^4-1}
+        &=
+        \lim_{n\to\infty}
+        \frac{(x_n+1)(x_n^2-x_n+1)}
+        {(x_n-1)(x_n+1)(x_n^2+1)}
+        \\[6pt]
+        &=
+        \lim_{n\to\infty}
+        \frac{x_n^2-x_n+1}
+        {(x_n-1)(x_n^2+1)}
+        \\[6pt]
+        &=
+        \frac{(-1)^2-(-1)+1}
+        {(-1-1)((-1)^2+1)}
+        \\[6pt]
+        &=\frac{3}{-4}
+        \\[6pt]
+        &=-\frac{3}{4}.
+    \end{aligned}
+\]
+
+Zatem z definicji Heinego:
+
+\[
+    \boxed{
+        \lim_{x\to -1}
+        \frac{x^3+1}{x^4-1}
+        =-\frac{3}{4}
+    }.
+\]
+
+% Zadanie 4
+\Needspace{6\baselineskip}
+\section*{Zadanie 4}
+
+\textbf{Treść zadania}
+
+Wykaż z definicji Cauchy'ego, że
+
+\[
+    \lim_{x\to 0}
+    \frac{\sqrt{x^2+1}-1}{x}=0.
+\]
+
+\textbf{Wykorzystana definicja}
+
+Z definicji Cauchy'ego:
+
+\[
+    \lim_{x\to x_0}f(x)=g
+\]
+
+wtedy i tylko wtedy, gdy
+
+\[
+    \forall\varepsilon>0\quad
+    \exists\delta>0\quad
+    \forall x\in D_f
+\]
+
+\[
+    0<|x-x_0|<\delta
+    \implies
+    |f(x)-g|<\varepsilon.
+\]
+
+\textbf{Rozwiązanie}
+
+Niech $\varepsilon>0$.
+
+Rozważamy wyrażenie:
+
+\[
+    \left|
+        \frac{\sqrt{x^2+1}-1}{x}-0
+    \right|.
+\]
+
+Mnożymy licznik i mianownik przez
+wyrażenie sprzężone:
+
+\[
+    \begin{aligned}
+        \left|
+            \frac{\sqrt{x^2+1}-1}{x}
+        \right|
+        &=
+        \left|
+            \frac{(\sqrt{x^2+1}-1)
+            (\sqrt{x^2+1}+1)}
+            {x(\sqrt{x^2+1}+1)}
+        \right|
+        \\[6pt]
+        &=
+        \left|
+            \frac{x^2+1-1}
+            {x(\sqrt{x^2+1}+1)}
+        \right|
+        \\[6pt]
+        &=
+        \frac{|x|}{\sqrt{x^2+1}+1}.
+    \end{aligned}
+\]
+
+Ponieważ
+
+\[
+    \sqrt{x^2+1}\geq 1,
+\]
+
+otrzymujemy
+
+\[
+    \frac{|x|}{\sqrt{x^2+1}+1}
+    \leq\frac{|x|}{2}.
+\]
+
+Chcemy, aby
+
+\[
+    \frac{|x|}{2}<\varepsilon.
+\]
+
+Stąd
+
+\[
+    |x|<2\varepsilon.
+\]
+
+Wybieramy zatem
+
+\[
+    \boxed{\delta=2\varepsilon}.
+\]
+
+Jeżeli $0<|x|<\delta$, to
+
+\[
+    \left|
+        \frac{\sqrt{x^2+1}-1}{x}
+    \right|
+    \leq\frac{|x|}{2}
+    <\frac{\delta}{2}
+    =\varepsilon.
+\]
+
+Warunek definicji Cauchy'ego został spełniony.
+
+Zatem
+
+\[
+    \boxed{
+        \lim_{x\to 0}
+        \frac{\sqrt{x^2+1}-1}{x}=0
+    }.
+\]
+
+% Zadanie 5
+\Needspace{6\baselineskip}
+\section*{Zadanie 5}
+
+\textbf{Treść zadania}
+
+Udowodnij, że
+
+\begin{enumerate}[label=\alph*)]
+    \item $\displaystyle
+    \lim_{x\to 0}\frac{\sin x}{x}=1$,
+
+    \item $\displaystyle
+    \lim_{x\to 0}x\sin\frac{1}{x}=0$.
+\end{enumerate}
+
+\textbf{Wykorzystane twierdzenie}
+
+Twierdzenie o trzech funkcjach:
+
+Jeżeli w pewnym otoczeniu punktu $x_0$
+
+\[
+    g(x)\leq f(x)\leq h(x)
+\]
+
+oraz
+
+\[
+    \lim_{x\to x_0}g(x)
+    =\lim_{x\to x_0}h(x)=a,
+\]
+
+to
+
+\[
+    \lim_{x\to x_0}f(x)=a.
+\]
+
+\textbf{Rozwiązanie}
+
+\subsection*{a)}
+
+Z nierówności geometrycznej dla
+$0<x<\frac{\pi}{2}$ mamy:
+
+\[
+    \sin x\leq x\leq \tan x.
+\]
+
+Ponieważ
+
+\[
+    \tan x=\frac{\sin x}{\cos x},
+\]
+
+otrzymujemy
+
+\[
+    \sin x\leq x
+    \leq\frac{\sin x}{\cos x}.
+\]
+
+Po przekształceniu:
+
+\[
+    \cos x\leq\frac{\sin x}{x}\leq 1.
+\]
+
+Wiemy, że
+
+\[
+    \lim_{x\to 0^+}\cos x=1
+    \qquad\text{oraz}\qquad
+    \lim_{x\to 0^+}1=1.
+\]
+
+Z twierdzenia o trzech funkcjach:
+
+\[
+    \lim_{x\to 0^+}\frac{\sin x}{x}=1.
+\]
+
+Ponadto funkcja
+
+\[
+    f(x)=\frac{\sin x}{x}
+\]
+
+jest parzysta, ponieważ
+
+\[
+    f(-x)=\frac{\sin(-x)}{-x}
+    =\frac{-\sin x}{-x}
+    =\frac{\sin x}{x}=f(x).
+\]
+
+Z własności funkcji parzystej:
+
+\[
+    \lim_{x\to 0^-}\frac{\sin x}{x}
+    =
+    \lim_{x\to 0^+}\frac{\sin x}{x}
+    =1.
+\]
+
+Zatem
+
+\[
+    \boxed{
+        \lim_{x\to 0}\frac{\sin x}{x}=1
+    }.
+\]
+
+\subsection*{b)}
+
+Korzystamy z własności funkcji sinus:
+
+\[
+    \left|\sin\frac{1}{x}\right|\leq 1.
+\]
+
+Stąd
+
+\[
+    \left|x\sin\frac{1}{x}\right|
+    \leq |x|.
+\]
+
+Otrzymujemy nierówność:
+
+\[
+    -|x|\leq x\sin\frac{1}{x}\leq |x|.
+\]
+
+Ponieważ
+
+\[
+    \lim_{x\to 0}(-|x|)
+    =
+    \lim_{x\to 0}|x|=0,
+\]
+
+z twierdzenia o trzech funkcjach wynika, że
+
+\[
+    \boxed{
+        \lim_{x\to 0}x\sin\frac{1}{x}=0
+    }.
+\]
+
+% Zadanie 6
+\Needspace{6\baselineskip}
+\section*{Zadanie 6}
+
+\textbf{Treść zadania}
+
+Oblicz:
+
+\begin{enumerate}[label=\alph*)]
+    \item $\displaystyle
+    \lim_{x\to 0}\frac{\sin(\sin x)}{x}$,
+
+    \item $\displaystyle
+    \lim_{x\to 0}\frac{1-\cos x}{x^2}$,
+
+    \item $\displaystyle
+    \lim_{x\to 0}
+    \frac{\sqrt[3]{1-x}-\sqrt[3]{1+x}}{x}$,
+
+    \item $\displaystyle
+    \lim_{x\to 0}
+    \frac{\operatorname{arctg}x}{x}$.
+\end{enumerate}
+
+\textbf{Wykorzystane wzory i własności}
+
+\[
+    \lim_{x\to 0}\frac{\sin x}{x}=1,
+\]
+
+\[
+    1-\cos x=2\sin^2\frac{x}{2},
+\]
+
+\[
+    a^3-b^3=(a-b)(a^2+ab+b^2).
+\]
+
+\textbf{Rozwiązanie}
+
+\subsection*{a)}
+
+Przekształcamy wyrażenie do postaci
+iloczynu dwóch znanych granic:
+
+\[
+    \begin{aligned}
+        \lim_{x\to 0}
+        \frac{\sin(\sin x)}{x}
+        &=
+        \lim_{x\to 0}
+        \left(
+            \frac{\sin(\sin x)}{\sin x}
+            \cdot\frac{\sin x}{x}
+        \right)
+        \\[6pt]
+        &=
+        \lim_{x\to 0}
+        \frac{\sin(\sin x)}{\sin x}
+        \cdot
+        \lim_{x\to 0}\frac{\sin x}{x}.
+    \end{aligned}
+\]
+
+Ponieważ $\sin x\to 0$ dla $x\to 0$,
+obie granice są równe $1$.
+
+Zatem
+
+\[
+    \boxed{
+        \lim_{x\to 0}
+        \frac{\sin(\sin x)}{x}=1
+    }.
+\]
+
+\subsection*{b)}
+
+Korzystamy z tożsamości trygonometrycznej:
+
+\[
+    1-\cos x=2\sin^2\frac{x}{2}.
+\]
+
+Otrzymujemy
+
+\[
+    \begin{aligned}
+        \lim_{x\to 0}\frac{1-\cos x}{x^2}
+        &=
+        \lim_{x\to 0}
+        \frac{2\sin^2\frac{x}{2}}{x^2}
+        \\[6pt]
+        &=
+        \frac{1}{2}
+        \lim_{x\to 0}
+        \left(
+            \frac{\sin\frac{x}{2}}{\frac{x}{2}}
+        \right)^2
+        \\[6pt]
+        &=\frac{1}{2}\cdot 1^2
+        \\[6pt]
+        &=\frac{1}{2}.
+    \end{aligned}
+\]
+
+Zatem
+
+\[
+    \boxed{
+        \lim_{x\to 0}
+        \frac{1-\cos x}{x^2}
+        =\frac{1}{2}
+    }.
+\]
+
+\subsection*{c)}
+
+Wprowadzamy oznaczenia:
+
+\[
+    a=\sqrt[3]{1-x},
+    \qquad
+    b=\sqrt[3]{1+x}.
+\]
+
+Korzystamy ze wzoru:
+
+\[
+    a^3-b^3=(a-b)(a^2+ab+b^2).
+\]
+
+Stąd
+
+\[
+    a-b=\frac{a^3-b^3}{a^2+ab+b^2}.
+\]
+
+Ponadto
+
+\[
+    a^3-b^3=(1-x)-(1+x)=-2x.
+\]
+
+Otrzymujemy
+
+\[
+    \begin{aligned}
+        \lim_{x\to 0}\frac{a-b}{x}
+        &=
+        \lim_{x\to 0}
+        \frac{-2x}{x(a^2+ab+b^2)}
+        \\[6pt]
+        &=
+        \lim_{x\to 0}
+        \frac{-2}{a^2+ab+b^2}.
+    \end{aligned}
+\]
+
+Dla $x\to 0$ mamy
+
+\[
+    a\to 1,
+    \qquad
+    b\to 1.
+\]
+
+Zatem
+
+\[
+    \frac{-2}{1^2+1\cdot 1+1^2}
+    =-\frac{2}{3}.
+\]
+
+Ostatecznie
+
+\[
+    \boxed{
+        \lim_{x\to 0}
+        \frac{\sqrt[3]{1-x}-\sqrt[3]{1+x}}{x}
+        =-\frac{2}{3}
+    }.
+\]
+
+\subsection*{d)}
+
+Stosujemy podstawienie:
+
+\[
+    t=\operatorname{arctg}x.
+\]
+
+Wówczas
+
+\[
+    x=\tan t.
+\]
+
+Jeżeli $x\to 0$, to również $t\to 0$.
+
+\[
+    \begin{aligned}
+        \lim_{x\to 0}
+        \frac{\operatorname{arctg}x}{x}
+        &=
+        \lim_{t\to 0}\frac{t}{\tan t}
+        \\[6pt]
+        &=
+        \lim_{t\to 0}
+        \frac{t\cos t}{\sin t}
+        \\[6pt]
+        &=
+        \lim_{t\to 0}
+        \frac{t}{\sin t}
+        \cdot
+        \lim_{t\to 0}\cos t
+        \\[6pt]
+        &=1\cdot 1
+        \\[6pt]
+        &=1.
+    \end{aligned}
+\]
+
+Zatem
+
+\[
+    \boxed{
+        \lim_{x\to 0}
+        \frac{\operatorname{arctg}x}{x}=1
+    }.
+\]
+
+% Zadanie 7
+\Needspace{6\baselineskip}
+\section*{Zadanie 7}
+
+\textbf{Treść zadania}
+
+Dla jakiej wartości parametru $A$ istnieje
+granica $\lim_{x\to 0}f(x)$, jeżeli
+
+\[
+    f(x)=
+    \begin{cases}
+        \dfrac{\sin Ax}{x}+\cos(Ax),
+        & x>0,\\[8pt]
+        \dfrac{(x+A)^2-A^2}{x},
+        & x<0.
+    \end{cases}
+\]
+
+\textbf{Wykorzystane twierdzenie}
+
+Granica funkcji w punkcie istnieje, jeżeli
+obie granice jednostronne istnieją i są równe:
+
+\[
+    \lim_{x\to 0^-}f(x)
+    =
+    \lim_{x\to 0^+}f(x).
+\]
+
+\textbf{Rozwiązanie}
+
+\subsection*{Granica prawostronna}
+
+Dla $A\neq 0$ otrzymujemy:
+
+\[
+    \begin{aligned}
+        \lim_{x\to 0^+}f(x)
+        &=
+        \lim_{x\to 0^+}
+        \left(
+            \frac{\sin Ax}{x}+\cos(Ax)
+        \right)
+        \\[6pt]
+        &=
+        A\lim_{x\to 0^+}
+        \frac{\sin Ax}{Ax}
+        +
+        \lim_{x\to 0^+}\cos(Ax)
+        \\[6pt]
+        &=A\cdot 1+1\\
+        &=A+1.
+    \end{aligned}
+\]
+
+Dla $A=0$ granica prawostronna wynosi $1$,
+więc wynik $A+1$ jest poprawny dla każdego
+$A\in\mathbb{R}$.
+
+\subsection*{Granica lewostronna}
+
+\[
+    \begin{aligned}
+        \lim_{x\to 0^-}f(x)
+        &=
+        \lim_{x\to 0^-}
+        \frac{(x+A)^2-A^2}{x}
+        \\[6pt]
+        &=
+        \lim_{x\to 0^-}
+        \frac{x^2+2Ax+A^2-A^2}{x}
+        \\[6pt]
+        &=
+        \lim_{x\to 0^-}
+        \frac{x(x+2A)}{x}
+        \\[6pt]
+        &=
+        \lim_{x\to 0^-}(x+2A)
+        \\[6pt]
+        &=2A.
+    \end{aligned}
+\]
+
+\subsection*{Wyznaczenie parametru}
+
+Porównujemy granice jednostronne:
+
+\[
+    \begin{aligned}
+        A+1&=2A,\\
+        A&=1.
+    \end{aligned}
+\]
+
+Dla $A=1$ otrzymujemy
+
+\[
+    \lim_{x\to 0^-}f(x)
+    =
+    \lim_{x\to 0^+}f(x)=2.
+\]
+
+\textbf{Odpowiedź}
+
+Granica funkcji istnieje dla
+
+\[
+    \boxed{A=1}
+\]
+
+i wynosi
+
+\[
+    \boxed{\lim_{x\to 0}f(x)=2}.
+\]
+
+% Zadanie 8
+\Needspace{6\baselineskip}
+\section*{Zadanie 8}
+
+\textbf{Treść zadania}
+
+Wykaż z definicji Cauchy'ego, że
+
+\[
+    \lim_{x\to+\infty}\frac{x}{x^2+1}=0.
+\]
+
+\textbf{Wykorzystana definicja}
+
+Z definicji Cauchy'ego:
+
+\[
+    \lim_{x\to+\infty}f(x)=g
+\]
+
+wtedy i tylko wtedy, gdy
+
+\[
+    \forall\varepsilon>0\quad
+    \exists M>0\quad
+    \forall x\in D_f
+\]
+
+\[
+    x>M
+    \implies
+    |f(x)-g|<\varepsilon.
+\]
+
+\textbf{Rozwiązanie}
+
+Niech $\varepsilon>0$.
+
+Dla $x>0$ mamy
+
+\[
+    x^2+1>x^2.
+\]
+
+Zatem
+
+\[
+    \begin{aligned}
+        \left|
+            \frac{x}{x^2+1}-0
+        \right|
+        &=
+        \frac{x}{x^2+1}
+        \\[6pt]
+        &<
+        \frac{x}{x^2}
+        \\[6pt]
+        &=\frac{1}{x}.
+    \end{aligned}
+\]
+
+Chcemy, aby
+
+\[
+    \frac{1}{x}<\varepsilon.
+\]
+
+Ponieważ $x>0$ oraz $\varepsilon>0$,
+otrzymujemy
+
+\[
+    x>\frac{1}{\varepsilon}.
+\]
+
+Wybieramy zatem
+
+\[
+    \boxed{M=\frac{1}{\varepsilon}}.
+\]
+
+Jeżeli $x>M$, to
+
+\[
+    \left|
+        \frac{x}{x^2+1}
+    \right|
+    <
+    \frac{1}{x}
+    <
+    \frac{1}{M}
+    =
+    \varepsilon.
+\]
+
+Warunek definicji Cauchy'ego został spełniony.
+
+Zatem
+
+\[
+    \boxed{
+        \lim_{x\to+\infty}
+        \frac{x}{x^2+1}=0
+    }.
+\]
+
+\end{document}
