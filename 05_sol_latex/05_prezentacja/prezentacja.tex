@@ -1,0 +1,450 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Pakiety
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+% Motyw prezentacji
+\usetheme{metropolis}
+\usefonttheme{professionalfonts}
+
+% Kolory
+\definecolor{darkblue}{HTML}{171D35}
+\definecolor{mediumblue}{HTML}{6574A8}
+\definecolor{orangeaccent}{HTML}{D88C60}
+\definecolor{lightbackground}{HTML}{F5F5F7}
+
+% Ustawienia kolorów
+\setbeamercolor{normal text}{fg=darkblue,bg=lightbackground}
+\setbeamercolor{frametitle}{fg=darkblue,bg=lightbackground}
+\setbeamercolor{structure}{fg=mediumblue}
+\setbeamercolor{alerted text}{fg=orangeaccent}
+\setbeamercolor{progress bar}{fg=orangeaccent,bg=mediumblue!20}
+\setbeamercolor{title separator}{fg=orangeaccent}
+\setbeamercolor{title}{fg=darkblue}
+\setbeamercolor{subtitle}{fg=mediumblue}
+
+% Ustawienia motywu
+\metroset{
+    sectionpage=none,
+    numbering=fraction,
+    progressbar=frametitle,
+    block=fill
+}
+
+% Kolory bloków
+\setbeamercolor{block title}{
+    fg=darkblue,
+    bg=darkblue!15!lightbackground
+}
+\setbeamercolor{block body}{
+    fg=darkblue,
+    bg=darkblue!6!lightbackground
+}
+
+\setbeamercolor{block title example}{
+    fg=mediumblue!80!darkblue,
+    bg=mediumblue!18!lightbackground
+}
+\setbeamercolor{block body example}{
+    fg=darkblue,
+    bg=mediumblue!8!lightbackground
+}
+
+\setbeamercolor{block title alerted}{
+    fg=orangeaccent!65!darkblue,
+    bg=orangeaccent!25!lightbackground
+}
+\setbeamercolor{block body alerted}{
+    fg=darkblue,
+    bg=orangeaccent!12!lightbackground
+}
+
+% Dane prezentacji
+\title{Dylatacja czasu}
+\subtitle{W szczególnej i ogólnej teorii względności}
+\author{Nataliia Kobysheva}
+\institute{Uniwersytet Wrocławski}
+\date{\today}
+
+\begin{document}
+
+% Slajd 1 - Strona tytułowa
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% Slajd 2 - Spis treści
+\begin{frame}[t]
+    \frametitle{Spis treści}
+
+    \vspace{0.6cm}
+
+    \setbeamerfont{section in toc}{size=\large}
+    \setbeamertemplate{section in toc}[sections numbered]
+
+    \tableofcontents
+    \vfill
+
+\end{frame}
+
+% Sekcja 1
+\section{Podstawy teoretyczne}
+
+% Slajd 3
+\begin{frame}
+    \frametitle{Czas w mechanice klasycznej}
+
+    W mechanice klasycznej Newtona czas jest 
+    traktowany jako wielkość absolutna.
+
+    \begin{block}{Czas absolutny}
+        Czas płynie jednakowo dla wszystkich 
+        obserwatorów, niezależnie od ich ruchu 
+        i położenia.
+    \end{block}
+
+    Podstawowe założenia mechaniki klasycznej:
+    \begin{itemize}
+        \item Czas jest niezależny od przestrzeni.
+        \item Upływ czasu nie zależy od prędkości.
+        \item Czas jest taki sam we wszystkich 
+        inercjalnych układach odniesienia.
+    \end{itemize}
+
+    \[
+        t' = t
+    \]
+
+\end{frame}
+
+% Slajd 4
+\begin{frame}
+    \frametitle{Szczególna teoria względności}
+
+    W 1905 roku Albert Einstein sformułował
+    szczególną teorię względności (STW).
+
+    \begin{block}{Dwa postulaty Einsteina}
+        \begin{enumerate}
+            \item Prawa fizyki mają taką samą postać 
+            we wszystkich inercjalnych układach 
+            odniesienia.
+
+            \item Prędkość światła w próżni jest 
+            taka sama dla wszystkich obserwatorów 
+            inercjalnych.
+        \end{enumerate}
+    \end{block}
+
+    \[
+        c = 299\,792\,458 \ \mathrm{m/s}
+    \]
+
+    \begin{alertblock}{Konsekwencja}
+        Czas nie jest wielkością absolutną.
+        Pomiar odstępu czasu zależy od względnego
+        ruchu obserwatorów.
+    \end{alertblock}
+
+\end{frame}
+
+% Sekcja 2
+\section{Kinematyczna dylatacja czasu}
+
+% Slajd 5
+\begin{frame}[t]
+    \frametitle{Dylatacja czasu a prędkość}
+
+    \vspace*{0.4cm}
+
+    \begin{block}{Czas własny}
+        Czas własny $\Delta\tau$ jest odstępem czasu
+        mierzonym przez zegar, w którego układzie
+        odniesienia oba zdarzenia zachodzą
+        w tym samym miejscu.
+    \end{block}
+
+    \vspace{0.3cm}
+
+    \begin{columns}[T,onlytextwidth]
+
+        \begin{column}{0.46\textwidth}
+
+            \textbf{Wzór na dylatację czasu}
+
+            \[
+                \Delta t = \gamma \Delta\tau
+            \]
+
+            \textbf{Czynnik Lorentza}
+
+            \[
+                \gamma =
+                \frac{1}{\sqrt{1-\frac{v^2}{c^2}}}
+            \]
+
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+
+            \textbf{Oznaczenia:}
+
+            \begin{itemize}
+                \item $\Delta\tau$ -- czas własny,
+                \item $\Delta t$ -- czas w układzie obserwatora,
+                \item $v$ -- prędkość względna,
+                \item $c$ -- prędkość światła,
+                \item $\gamma$ -- czynnik Lorentza.
+            \end{itemize}
+
+        \end{column}
+
+    \end{columns}
+
+\end{frame}
+
+% Slajd 6
+\begin{frame}[t]
+    \frametitle{Przykład obliczeniowy}
+
+    \vspace*{0.4cm}
+    
+
+    \setlength{\abovedisplayskip}{5pt}
+    \setlength{\belowdisplayskip}{5pt}
+    \setlength{\abovedisplayshortskip}{5pt}
+    \setlength{\belowdisplayshortskip}{5pt}
+
+    \begin{exampleblock}{Zadanie}
+        Statek kosmiczny porusza się względem Ziemi
+        ze stałą prędkością $v=0{,}8c$.
+        Na pokładzie upłynęły 3 godziny.
+        Ile czasu upłynęło w układzie Ziemi?
+    \end{exampleblock}
+
+    \textbf{Rozwiązanie:}
+    \vspace{-0.3cm}
+
+    \[
+        \begin{aligned}
+            \gamma &=
+            \frac{1}{\sqrt{1-(0{,}8)^2}}
+            = \frac{1}{\sqrt{0{,}36}}
+            = \frac{5}{3}
+            \\[0.2cm]
+            \Delta t &=
+            \gamma\Delta\tau
+            = \frac{5}{3}\cdot 3\,\mathrm{h}
+            = 5\,\mathrm{h}
+        \end{aligned}
+    \]
+
+    \begin{alertblock}{Wniosek}
+        3 godziny na statku odpowiadają
+        5 godzinom w układzie odniesienia Ziemi.
+    \end{alertblock}
+
+\end{frame}
+
+% Sekcja 3
+\section{Grawitacyjna dylatacja czasu}
+
+% Slajd 7
+\begin{frame}[t]
+    \frametitle{Czas w polu grawitacyjnym}
+
+    \vspace*{0.25cm}
+
+    W 1915 roku Einstein sformułował
+    ogólną teorię względności (OTW).
+
+    \begin{block}{Grawitacyjna dylatacja czasu}
+        Zegary położone głębiej w polu grawitacyjnym
+        chodzą wolniej względem zegarów położonych dalej.
+    \end{block}
+
+    \vspace{0.15cm}
+
+    \begin{columns}[T,onlytextwidth]
+
+        \begin{column}{0.46\textwidth}
+
+            \textbf{Geometria Schwarzschilda}
+
+            \[
+                \Delta\tau = \Delta t
+                \sqrt{1-\frac{2GM}{rc^2}}
+            \]
+
+            Wzór dla nieruchomego obserwatora
+            na zewnątrz sferycznego,
+            nierotującego ciała.
+
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+
+            \textbf{Oznaczenia:}
+
+            \begin{itemize}
+                \setlength{\itemsep}{1pt}
+                \item $\Delta\tau$ -- czas własny,
+                \item $\Delta t$ -- czas dla $r\to\infty$,
+                \item $G$ -- stała grawitacji,
+                \item $M$ -- masa ciała,
+                \item $r$ -- współrzędna radialna,
+                \item $c$ -- prędkość światła.
+            \end{itemize}
+
+        \end{column}
+
+    \end{columns}
+
+\end{frame}
+
+% Slajd 8
+\begin{frame}[t]
+    \frametitle{Czas w pobliżu czarnej dziury}
+
+    \vspace*{0.25cm}
+
+    \begin{columns}[T,onlytextwidth]
+
+        \begin{column}{0.43\textwidth}
+
+            \textbf{Promień Schwarzschilda}
+
+            \vspace{-0.2cm}
+            \[
+                r_s = \frac{2GM}{c^2}
+            \]
+
+            \textbf{Stosunek czasów}
+
+            \vspace{-0.2cm}
+            \[
+                \frac{\Delta\tau}{\Delta t}
+                = \sqrt{1-\frac{r_s}{r}}
+            \]
+
+            \begin{itemize}
+                \setlength{\itemsep}{1pt}
+                \item $r\to r_s^+$:
+                $\Delta\tau/\Delta t\to 0$,
+                \item $r\to\infty$:
+                $\Delta\tau/\Delta t\to 1$.
+            \end{itemize}
+
+        \end{column}
+
+        \begin{column}{0.53\textwidth}
+
+            \centering
+
+            \includegraphics[width=\linewidth]
+            {dylatacja_grawitacyjna.pdf}
+
+            {\scriptsize Opracowanie własne.}
+
+        \end{column}
+
+    \end{columns}
+
+    \begin{alertblock}{Wniosek}
+        Bliżej horyzontu nieruchomy zegar chodzi
+        wolniej niż odległy zegar.
+    \end{alertblock}
+
+\end{frame}
+
+% Sekcja 4
+\section{Zastosowania i wnioski}
+
+% Slajd 9
+\begin{frame}[t]
+    \frametitle{Eksperymentalne potwierdzenie}
+
+    \vspace*{0.3cm}
+
+    \begin{block}{Eksperyment Hafele'a--Keatinga}
+        W 1971 roku porównano zegary atomowe
+        przewożone samolotami z zegarami na Ziemi.
+        Wyniki potwierdziły przewidywania teorii
+        względności.
+    \end{block}
+
+    \textbf{System nawigacji GPS}
+
+    \begin{itemize}
+        \setlength{\itemsep}{1pt}
+        \item STW: ruch satelitów spowalnia ich zegary.
+        \item OTW: słabsza grawitacja przyspiesza
+        ich zegary.
+    \end{itemize}
+
+    \vspace{-0.3cm}
+
+    \[
+        \underbrace{-7}_{\mathrm{STW}}
+        + \underbrace{45}_{\mathrm{OTW}}
+        \approx +38\,\mu\mathrm{s}/\text{dobę}
+    \]
+
+    \begin{alertblock}{Znaczenie praktyczne}
+        Poprawki relatywistyczne są niezbędne
+        do dokładnego działania GPS.
+    \end{alertblock}
+
+\end{frame}
+
+% Slajd 10
+\begin{frame}[t]
+    \frametitle{Podsumowanie i źródła}
+
+    \vspace*{0.3cm}
+
+    \textbf{Najważniejsze wnioski}
+
+    \begin{itemize}
+        \setlength{\itemsep}{1pt}
+        \item Czas nie jest wielkością absolutną.
+        \item Upływ czasu zależy od ruchu i grawitacji.
+        \item Dylatacja czasu została potwierdzona
+        eksperymentalnie.
+        \item Efekty relatywistyczne mają
+        zastosowanie w systemie GPS.
+    \end{itemize}
+
+    \textbf{Literatura}
+
+    {\small
+    \begin{enumerate}
+        \setlength{\itemsep}{0pt}
+
+        \item A. Einstein,
+        \textit{Zur Elektrodynamik bewegter Körper},
+        1905.
+
+        \item J. B. Hartle,
+        \textit{Gravity: An Introduction to Einstein's
+        General Relativity}, 2003.
+
+        \item N. Ashby,
+        \textit{Relativity in the Global Positioning
+        System}, 2003.
+
+        \item J. C. Hafele, R. E. Keating,
+        \textit{Around-the-World Atomic Clocks:
+        Observed Relativistic Time Gains}, 1972.
+    \end{enumerate}
+    }
+
+\end{frame}
+
+\end{document}
