@@ -1,9 +1,9 @@
-# Publikacja strony 7 — fizyka atmosfery
+[# Publikacja strony 7 — fizyka atmosfery
 
 ## Strona
 
-https://nataliiakobysheva1.github.io/api
+https://nataliiakobysheva1.github.io/atmosfera-api/
 
 ## Repozytorium
 
-https://github.com/NataliiaKobysheva1/api
+https://github.com/NataliiaKobysheva1/atmosfera-api
