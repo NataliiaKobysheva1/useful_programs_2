@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symulator rzutu ukośnego</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0e111b;
+            color: #eeeeee;
+            max-width: 1100px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        h1, h2 {
+            color: #f59e0b;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background: #1b2030;
+            border: 1px solid #343b50;
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: #f59e0b;
+        }
+
+        button {
+            background: #f59e0b;
+            color: #111111;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 4px 0;
+        }
+
+        button:hover {
+            background: #fbbf24;
+        }
+
+        canvas {
+            width: 100%;
+            height: auto;
+            background: #101522;
+            border-radius: 8px;
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .result {
+            background: #101522;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .result strong {
+            display: block;
+            color: #f59e0b;
+            margin-top: 8px;
+        }
+
+        .theory {
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 800px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .results {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Symulator rzutu ukośnego</h1>
+    <p>Interaktywna symulacja ruchu w polu grawitacyjnym.</p>
+
+    <div class="layout">
+
+        <section class="panel">
+
+            <h2>Parametry</h2>
+
+            <label for="velocity">
+                Prędkość początkowa:
+                <span id="velocityValue"></span> m/s
+            </label>
+            <input id="velocity" type="range"
+                   min="5" max="60" value="25">
+
+            <label for="angle">
+                Kąt rzutu:
+                <span id="angleValue"></span>°
+            </label>
+            <input id="angle" type="range"
+                   min="5" max="85" value="45">
+
+            <label for="gravity">
+                Przyspieszenie grawitacyjne:
+                <span id="gravityValue"></span> m/s²
+            </label>
+            <input id="gravity" type="range"
+                   min="1" max="25" step="0.01" value="9.81">
+
+            <label for="height">
+                Wysokość początkowa:
+                <span id="heightValue"></span> m
+            </label>
+            <input id="height" type="range"
+                   min="0" max="30" value="0">
+
+            <h2>Sterowanie</h2>
+
+            <button id="start">Start</button>
+            <button id="pause">Pauza</button>
+            <button id="reset">Reset</button>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Trajektoria ruchu</h2>
+
+            <canvas id="canvas" width="800" height="450"></canvas>
+
+            <p>
+                <span style="color:#60a5fa">● Trajektoria</span>
+                &nbsp;
+                <span style="color:#4ade80">➜ Prędkość</span>
+                &nbsp;
+                <span style="color:#f87171">➜ Przyspieszenie</span>
+            </p>
+
+            <div class="results">
+
+                <div class="result">
+                    Zasięg
+                    <strong id="rangeResult"></strong>
+                </div>
+
+                <div class="result">
+                    Maks. wysokość
+                    <strong id="heightResult"></strong>
+                </div>
+
+                <div class="result">
+                    Czas lotu
+                    <strong id="flightResult"></strong>
+                </div>
+
+                <div class="result">
+                    Aktualny czas
+                    <strong id="timeResult"></strong>
+                </div>
+
+                <div class="result">
+                    Aktualna prędkość
+                    <strong id="speedResult"></strong>
+                </div>
+
+                <div class="result">
+                    Aktualna wysokość
+                    <strong id="currentHeight"></strong>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <section class="panel theory">
+
+        <h2>Podstawy teoretyczne</h2>
+
+        <p>
+            Rzut ukośny jest ruchem ciała wyrzuconego
+            z prędkością początkową pod pewnym kątem
+            względem poziomu. W symulacji pomijamy opór
+            powietrza.
+        </p>
+
+        <p>Położenie ciała:</p>
+
+        <p>x(t) = v₀ cos(α) · t</p>
+        <p>y(t) = h₀ + v₀ sin(α) · t − gt²/2</p>
+
+        <p>Składowe prędkości:</p>
+
+        <p>vₓ = v₀ cos(α)</p>
+        <p>vᵧ = v₀ sin(α) − gt</p>
+
+        <p>Składowe przyspieszenia:</p>
+
+        <p>aₓ = 0, aᵧ = −g</p>
+
+        <p>
+            Przyspieszenie jest skierowane pionowo w dół,
+            a wektor prędkości jest styczny do trajektorii.
+            Wektory mają niezależne skale graficzne.
+        </p>
+
+    </section>
+
+    <script>
+
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+
+        const velocity = document.getElementById("velocity");
+        const angle = document.getElementById("angle");
+        const gravity = document.getElementById("gravity");
+        const height = document.getElementById("height");
+
+        let time = 0;
+        let running = false;
+        let lastTimestamp = null;
+
+        function parameters() {
+
+            const v0 = Number(velocity.value);
+            const alpha = Number(angle.value) * Math.PI / 180;
+            const g = Number(gravity.value);
+            const h0 = Number(height.value);
+
+            const vx = v0 * Math.cos(alpha);
+            const vy = v0 * Math.sin(alpha);
+
+            const T =
+                (vy + Math.sqrt(vy * vy + 2 * g * h0)) / g;
+
+            const R = vx * T;
+            const H = h0 + vy * vy / (2 * g);
+
+            return {v0, alpha, g, h0, vx, vy, T, R, H};
+        }
+
+        function position(t, p) {
+            return {
+                x: p.vx * t,
+                y: Math.max(0,
+                    p.h0 + p.vy * t - p.g * t * t / 2)
+            };
+        }
+
+        function arrow(x, y, dx, dy, color, label) {
+
+            const direction = Math.atan2(dy, dx);
+            const head = Math.min(9, Math.hypot(dx, dy) * 0.6);
+
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = 2.5;
+
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + dx, y + dy);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(x + dx, y + dy);
+
+            ctx.lineTo(
+                x + dx - head * Math.cos(direction - Math.PI / 6),
+                y + dy - head * Math.sin(direction - Math.PI / 6)
+            );
+
+            ctx.lineTo(
+                x + dx - head * Math.cos(direction + Math.PI / 6),
+                y + dy - head * Math.sin(direction + Math.PI / 6)
+            );
+
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.font = "16px Arial";
+            ctx.fillText(label, x + dx + 8, y + dy - 8);
+        }
+
+        function draw() {
+
+            const p = parameters();
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const left = 60;
+            const bottom = 375;
+            const top = 45;
+            const right = 720;
+
+            const scale = Math.min(
+                (right - left) / Math.max(p.R * 1.1, 1),
+                (bottom - top) / Math.max(p.H * 1.2, 1)
+            );
+
+            const X = x => left + x * scale;
+            const Y = y => bottom - y * scale;
+
+            // Siatka wykresu
+
+            ctx.strokeStyle = "#293247";
+            ctx.fillStyle = "#94a3b8";
+            ctx.lineWidth = 1;
+            ctx.font = "12px Arial";
+
+            for (let i = 0; i <= 5; i++) {
+
+                const x = p.R * i / 5;
+                const y = p.H * i / 5;
+
+                ctx.beginPath();
+                ctx.moveTo(X(x), top);
+                ctx.lineTo(X(x), bottom);
+                ctx.stroke();
+
+                ctx.fillText(x.toFixed(1), X(x) - 10, bottom + 20);
+
+                ctx.beginPath();
+                ctx.moveTo(left, Y(y));
+                ctx.lineTo(right, Y(y));
+                ctx.stroke();
+
+                ctx.fillText(y.toFixed(1), 8, Y(y) + 4);
+            }
+
+            // Osie współrzędnych
+
+            ctx.strokeStyle = "#94a3b8";
+            ctx.lineWidth = 2;
+
+            ctx.beginPath();
+            ctx.moveTo(left, top);
+            ctx.lineTo(left, bottom);
+            ctx.lineTo(right, bottom);
+            ctx.stroke();
+
+            ctx.fillText("x [m]", right, bottom + 35);
+            ctx.fillText("y [m]", left - 15, top - 15);
+
+            // Przewidywana trajektoria
+
+            ctx.strokeStyle = "#60a5fa";
+            ctx.setLineDash([6, 5]);
+            ctx.beginPath();
+
+            for (let i = 0; i <= 200; i++) {
+
+                const point = position(p.T * i / 200, p);
+
+                if (i === 0) {
+                    ctx.moveTo(X(point.x), Y(point.y));
+                } else {
+                    ctx.lineTo(X(point.x), Y(point.y));
+                }
+            }
+
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Przebyta trajektoria
+
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+
+            for (let i = 0; i <= 100; i++) {
+
+                const point = position(time * i / 100, p);
+
+                if (i === 0) {
+                    ctx.moveTo(X(point.x), Y(point.y));
+                } else {
+                    ctx.lineTo(X(point.x), Y(point.y));
+                }
+            }
+
+            ctx.stroke();
+
+            // Położenie ciała
+
+            const point = position(time, p);
+            const px = X(point.x);
+            const py = Y(point.y);
+
+            ctx.fillStyle = "#fbbf24";
+            ctx.beginPath();
+            ctx.arc(px, py, 7, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // Wektor prędkości
+
+            const currentVy = p.vy - p.g * time;
+            const speed = Math.hypot(p.vx, currentVy);
+
+            const vectorScale =
+                50 / Math.sqrt(p.v0 * p.v0 + 2 * p.g * p.h0);
+
+            arrow(
+                px, py,
+                p.vx * vectorScale,
+                -currentVy * vectorScale,
+                "#4ade80", "v"
+            );
+
+            // Wektor przyspieszenia
+
+            arrow(
+                px, py,
+                0, 40 * p.g / 25,
+                "#f87171", "a"
+            );
+
+            // Wyniki
+
+            document.getElementById("rangeResult").textContent =
+                p.R.toFixed(2) + " m";
+
+            document.getElementById("heightResult").textContent =
+                p.H.toFixed(2) + " m";
+
+            document.getElementById("flightResult").textContent =
+                p.T.toFixed(2) + " s";
+
+            document.getElementById("timeResult").textContent =
+                time.toFixed(2) + " s";
+
+            document.getElementById("speedResult").textContent =
+                speed.toFixed(2) + " m/s";
+
+            document.getElementById("currentHeight").textContent =
+                point.y.toFixed(2) + " m";
+        }
+
+        function update() {
+
+            document.getElementById("velocityValue").textContent =
+                velocity.value;
+
+            document.getElementById("angleValue").textContent =
+                angle.value;
+
+            document.getElementById("gravityValue").textContent =
+                Number(gravity.value).toFixed(2);
+
+            document.getElementById("heightValue").textContent =
+                height.value;
+
+            running = false;
+            time = 0;
+            lastTimestamp = null;
+
+            draw();
+        }
+
+        function animate(timestamp) {
+
+            if (running) {
+
+                if (lastTimestamp !== null) {
+                    time += Math.min(
+                        (timestamp - lastTimestamp) / 1000,
+                        0.05
+                    );
+                }
+
+                lastTimestamp = timestamp;
+
+                const p = parameters();
+
+                if (time >= p.T) {
+                    time = p.T;
+                    running = false;
+                    lastTimestamp = null;
+                }
+
+                draw();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        document.getElementById("start").onclick = () => {
+
+            if (time >= parameters().T) {
+                time = 0;
+            }
+
+            if (!running) {
+                running = true;
+                lastTimestamp = null;
+            }
+        };
+
+        document.getElementById("pause").onclick = () => {
+            running = false;
+            lastTimestamp = null;
+        };
+
+        document.getElementById("reset").onclick = () => {
+            running = false;
+            time = 0;
+            lastTimestamp = null;
+            draw();
+        };
+
+        [velocity, angle, gravity, height].forEach(input => {
+            input.addEventListener("input", update);
+        });
+
+        update();
+        requestAnimationFrame(animate);
+
+    </script>
+
+</body>
+</html>
