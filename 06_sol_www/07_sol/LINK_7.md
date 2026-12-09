@@ -1,9 +1,9 @@
-# Publikacja strony 7 — dane z API
+# Publikacja strony 7 — fizyka atmosfery
 
 ## Strona
 
-https://NAZWA-UZYTKOWNIKA.github.io/api
+https://nataliiakobysheva1.github.io/api
 
 ## Repozytorium
 
-https://github.com/NAZWA-UZYTKOWNIKA/api
+https://github.com/NataliiaKobysheva1/api
