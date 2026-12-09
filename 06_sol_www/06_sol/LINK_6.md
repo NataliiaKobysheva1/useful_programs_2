@@ -1,9 +1,9 @@
-# Publikacja strony 6 — quiz
+# Publikacja strony 6 — interaktywny quiz
 
 ## Strona
 
-https://NAZWA-UZYTKOWNIKA.github.io/quiz/
+https://nataliiakobysheva1.github.io/quiz/
 
 ## Repozytorium
 
-https://github.com/NAZWA-UZYTKOWNIKA/quiz
+https://github.com/NataliiaKobysheva1/quiz
