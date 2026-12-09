@@ -1,9 +1,9 @@
-# Publikacja strony 5 — edukacja
+# Publikacja strony 5 — teoria względności
 
 ## Strona
 
-https://NAZWA-UZYTKOWNIKA.github.io/edukacja/
-    
+https://nataliiakobysheva1.github.io/edukacja/
+
 ## Repozytorium
 
-https://github.com/NAZWA-UZYTKOWNIKA/edukacja
+https://github.com/NataliiaKobysheva1/edukacja
